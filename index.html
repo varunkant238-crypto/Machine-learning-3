@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Learning - Interactive Presentation</title>
+    
+    <!-- Reveal.js Core CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/reveal.min.css">
+    
+    <!-- Custom Modern Theme -->
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --bg-color: #0b132b;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1c2541 0%, #0b132b 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Glassmorphism Slide Cards */
+        .reveal .slides section {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 50px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            text-align: left;
+        }
+
+        /* Centered title slide */
+        .reveal .slides section.center-slide {
+            text-align: center;
+        }
+
+        /* Typography */
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+            margin: 0 0 20px 0;
+            font-weight: 700;
+            text-transform: none;
+            letter-spacing: -0.5px;
+            background: -webkit-linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .reveal h1 { font-size: 3.5em; }
+        .reveal h2 { font-size: 2.2em; margin-bottom: 30px; border-bottom: 2px solid rgba(0, 242, 254, 0.3); padding-bottom: 10px; display: inline-block; }
+        .reveal p, .reveal li { font-size: 1.2em; line-height: 1.6; color: #dcdcdc; }
+        
+        .reveal ul { margin-left: 1.5em; }
+        .reveal li { margin-bottom: 15px; }
+        .reveal li::marker { color: var(--primary); font-size: 1.2em; }
+
+        /* Custom Elements */
+        .highlight {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .tag {
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9em;
+            font-weight: 600;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1 -->
+            <section class="center-slide">
+                <h1>Machine Learning</h1>
+                <h3>Powering the Intelligence of Tomorrow</h3>
+                <p style="margin-top: 40px; font-size: 1em; color: #888;">Use ← → arrows to navigate. Press ESC for overview.</p>
+                <div class="tag-container" style="justify-content: center;">
+                    <span class="tag">AI</span>
+                    <span class="tag">Data Science</span>
+                    <span class="tag">Future Tech</span>
+                </div>
+            </section>
+
+            <!-- Slide 2 -->
+            <section>
+                <h2>1. What is Machine Learning?</h2>
+                <p>Machine Learning (ML) is a branch of Artificial Intelligence (AI) and computer science.</p>
+                <p>It focuses on the use of data and algorithms to imitate the way humans learn, gradually improving its accuracy over time without being explicitly programmed.</p>
+            </section>
+
+            <!-- Slide 3 -->
+            <section>
+                <h2>2. The Paradigm Shift</h2>
+                <div class="grid-2">
+                    <div class="box">
+                        <h4 style="color: #ff6b6b; -webkit-text-fill-color: #ff6b6b;">Traditional Programming</h4>
+                        <p>Rules + Data = Answers</p>
+                        <p style="font-size: 0.9em; color: #aaa;">You write the exact logic the computer must follow.</p>
+                    </div>
+                    <div class="box">
+                        <h4 style="color: var(--primary); -webkit-text-fill-color: var(--primary);">Machine Learning</h4>
+                        <p>Answers + Data = Rules</p>
+                        <p style="font-size: 0.9em; color: #aaa;">The computer discovers the logic on its own.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4 -->
+            <section>
+                <h2>3. AI vs. ML vs. DL</h2>
+                <ul>
+                    <li><span class="highlight">Artificial Intelligence:</span> The broad concept of machines being able to carry out tasks in a way that we would consider "smart."</li>
+                    <li><span class="highlight">Machine Learning:</span> An application of AI giving machines access to data to learn for themselves.</li>
+                    <li><span class="highlight">Deep Learning:</span> A subset of ML utilizing multi-layered neural networks inspired by the human brain.</li>
+                </ul>
+            </section>
+
+            <!-- Slide 5 -->
+            <section>
+                <h2>4. Why is ML Booming Now?</h2>
+                <p>The core math behind ML has existed since the 1950s. Why the recent explosion?</p>
+                <ul>
+                    <li><strong>Data Availability:</strong> The internet generates zetabytes of training data.</li>
+                    <li><strong>Compute Power:</strong> Modern GPUs process parallel math operations exponentially faster.</li>
+                    <li><strong>Algorithmic Innovation:</strong> Open-source communities sharing breakthroughs.</li>
+                </ul>
+            </section>
+
+            <!-- Slide 6 -->
+            <section class="center-slide">
+                <h2>5. The Three Pillars of ML</h2>
+                <div class="tag-container" style="justify-content: center; margin-top: 50px;">
+                    <span class="tag" style="font-size: 1.5em; padding: 20px 40px;">Supervised</span>
+                    <span class="tag" style="font-size: 1.5em; padding: 20px 40px;">Unsupervised</span>
+                    <span class="tag" style="font-size: 1.5em; padding: 20px 40px;">Reinforcement</span>
+                </div>
+            </section>
+
+            <!-- Slide 7 -->
+            <section>
+                <h2>6. Supervised Learning</h2>
+                <p>Learning from <span class="highlight">labeled data</span>.</p>
+                <p>Think of it as learning with a teacher. The algorithm is provided with a training dataset where every input is paired with the correct output (the "ground truth").</p>
+            </section>
+
+            <!-- Slide 8 -->
+            <section>
+                <h2>7. Supervised Task: Classification</h2>
+                <p>Predicting a <strong>discrete category or class</strong>.</p>
+                <div class="box">
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li>Email: Spam vs. Not Spam</li>
+                        <li>Medical: Malignant vs. Benign tumor</li>
+                        <li>Vision: Is this a cat or a dog?</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Slide 9 -->
+            <section>
+                <h2>8. Supervised Task: Regression</h2>
+                <p>Predicting a <strong>continuous numerical value</strong>.</p>
+                <div class="box">
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li>Real Estate: Predicting house prices based on square footage.</li>
+                        <li>Finance: Forecasting next month's stock price.</li>
+                        <li>Weather: Predicting exact temperature for tomorrow.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Slide 10 -->
+            <section>
+                <h2>9. Unsupervised Learning</h2>
+                <p>Learning from <span class="highlight">unlabeled data</span>.</p>
+                <p>There is no teacher and no correct answers provided. The algorithm explores the data to find hidden structures, patterns, and relationships on its own.</p>
+            </section>
+
+            <!-- Slide 11 -->
+            <section>
+                <h2>10. Unsupervised Task: Clustering</h2>
+                <p>Grouping similar data points together based on their inherent characteristics.</p>
+                <div class="box">
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li>Marketing: Customer segmentation for targeted ads.</li>
+                        <li>Biology: Grouping genes with similar expression patterns.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Slide 12 -->
+            <section>
+                <h2>11. Unsupervised Task: Dimensionality Reduction</h2>
+                <p>Compressing data while retaining its fundamental meaning and structure.</p>
+                <p>Used to remove noise, reduce storage space, and make data easier to visualize (e.g., squashing 100 dimensions down to 2 or 3).</p>
+            </section>
+
+            <!-- Slide 13 -->
+            <section>
+                <h2>12. Reinforcement Learning</h2>
+                <p>Learning through <span class="highlight">trial and error</span>.</p>
+                <p>An "agent" takes actions within an environment to achieve a goal. It receives rewards for good actions and penalties for bad ones, eventually learning the optimal strategy.</p>
+            </section>
+
+            <!-- Slide 14 -->
+            <section>
+                <h2>13. Real-World RL Applications</h2>
+                <ul>
+                    <li><strong>Robotics:</strong> Teaching robotic arms to grasp objects.</li>
+                    <li><strong>Gaming:</strong> AlphaGo mastering the board game Go, or bots beating humans in Dota 2.</li>
+                    <li><strong>Autonomous Vehicles:</strong> Learning to navigate dynamic traffic environments.</li>
+                </ul>
+            </section>
+
+            <!-- Slide 15 -->
+            <section>
+                <h2>14. Semi-Supervised Learning</h2>
+                <p>A hybrid approach falling between Supervised and Unsupervised.</p>
+                <p>Uses a small amount of labeled data combined with a massive amount of unlabeled data. Extremely useful when hiring humans to label data is too expensive or time-consuming.</p>
+            </section>
+
+            <!-- Slide 16 -->
+            <section class="center-slide">
+                <h2>15. The ML Lifecycle Pipeline</h2>
+                <p>Building a model is only 10% of the work. The rest is the pipeline.</p>
+                <div class="tag-container" style="justify-content: center; margin-top: 30px;">
+                    <span class="tag">Data</span> → 
+                    <span class="tag">Process</span> → 
+                    <span class="tag">Train</span> → 
+                    <span class="tag">Evaluate</span> → 
+                    <span class="tag">Deploy</span>
+                </div>
+            </section>
+
+            <!-- Slide 17 -->
+            <section>
+                <h2>16. Step 1: Data Collection</h2>
+                <p>The foundation of any ML project. Gathering the raw material.</p>
+                <ul>
+                    <li>Databases (SQL/NoSQL)</li>
+                    <li>Web Scraping</li>
+                    <li>IoT Sensor Data</li>
+                    <li>APIs (Twitter, Google, etc.)</li>
+                </ul>
+            </section>
+
+            <!-- Slide 18 -->
+            <section>
+                <h2>17. Step 2: Data Cleaning</h2>
+                <p>Real-world data is messy. <strong>Garbage in = Garbage out.</strong></p>
+                <p>This step involves:</p>
+                <ul>
+                    <li>Handling missing values (imputing or deleting).</li>
+                    <li>Removing duplicate records.</li>
+                    <li>Fixing structural errors and outliers.</li>
+                </ul>
+            </section>
+
+            <!-- Slide 19 -->
+            <section>
+                <h2>18. Step 3: Feature Engineering</h2>
+                <p>The art of transforming raw data into meaningful inputs (features) that best represent the underlying problem.</p>
+                <p>Example: Instead of feeding an algorithm a raw timestamp, you extract 'Day of Week' and 'Hour of Day' to predict traffic patterns.</p>
+            </section>
+
+            <!-- Slide 20 -->
+            <section>
+                <h2>19. Step 4: Train / Test Split</h2>
+                <p>Never test a model on the same data it learned from!</p>
+                <div class="grid-2">
+                    <div class="box">
+                        <h4 style="color: var(--primary); -webkit-text-fill-color: var(--primary);">Training Set (80%)</h4>
+                        <p>Data used by the algorithm to learn the patterns.</p>
+                    </div>
+                    <div class="box">
+                        <h4 style="color: #ff6b6b; -webkit-text-fill-color: #ff6b6b;">Testing Set (20%)</h4>
+                        <p>Hidden data used at the end to verify if the model actually generalized.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 21 -->
+            <section>
+                <h2>20. Step 5: Model Training</h2>
+                <p>The computational heavy lifting.</p>
+                <p>The algorithm iterates over the training data, applying complex mathematics to minimize its error rate. This can take anywhere from seconds on a laptop to weeks on a supercomputer cluster.</p>
+            </section>
+
+            <!-- Slide 22 -->
+            <section>
+                <h2>21. Step 6: Model Evaluation</h2>
+                <p>Testing the trained model against the 20% unseen test data.</p>
+                <p>We use specific metrics to judge performance:</p>
+                <ul>
+                    <li><strong>Classification:</strong> Accuracy, Precision, Recall, F1-Score.</li>
+                    <li><strong>Regression:</strong> Mean Squared Error (MSE), R-squared.</li>
+                </ul>
+            </section>
+
+            <!-- Slide 23 -->
+            <section>
+                <h2>22. Overfitting vs. Underfitting</h2>
+                <ul>
+                    <li><span class="highlight">Underfitting (High Bias):</span> The model is too simple. It didn't learn the training data patterns at all.</li>
+                    <li><span class="highlight">Overfitting (High Variance):</span> The model is too complex. It memorized the training data (including the noise) but fails completely on new data.</li>
+                </ul>
+                <p>The goal is to find the perfect middle ground: <strong>Generalization</strong>.</p>
+            </section>
+
+            <!-- Slide 24 -->
+            <section>
+                <h2>23. Step 7: Hyperparameter Tuning</h2>
+                <p>Adjusting the "knobs and dials" of an algorithm.</p>
+                <p>Hyperparameters are settings defined <em>before</em> training begins (like the depth of a decision tree or learning rate of a neural network). Tuning these optimizes the model's final performance.</p>
+            </section>
+
+            <!-- Slide 25 -->
+            <section>
+                <h2>24. Step 8: Deployment</h2>
+                <p>Taking the model out of the lab and into the real world.</p>
+                <p>The model is wrapped in an API and hosted on a server (AWS, GCP, Azure) where web apps, mobile apps, or internal systems can send it new data and receive predictions in real-time.</p>
+            </section>
+
+            <!-- Slide 26 -->
+            <section>
+                <h2>25. Popular ML Algorithms</h2>
+                <div class="grid-2">
+                    <ul>
+                        <li>Linear Regression</li>
+                        <li>Logistic Regression</li>
+                        <li>Decision Trees</li>
+                        <li>Random Forests</li>
+                    </ul>
+                    <ul>
+                        <li>Support Vector Machines (SVM)</li>
+                        <li>K-Nearest Neighbors (KNN)</li>
+                        <li>K-Means Clustering</li>
+                        <li>Gradient Boosting (XGBoost)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Slide 27 -->
+            <section>
+                <h2>26. The Power of Deep Learning</h2>
+                <p>Deep Learning uses <strong>Artificial Neural Networks</strong> with multiple hidden layers.</p>
+                <p>It thrives on massive datasets and unstructured data, dominating fields like:</p>
+                <ul>
+                    <li>Computer Vision (Image Recognition)</li>
+                    <li>Natural Language Processing (ChatGPT)</li>
+                    <li>Speech Recognition</li>
+                </ul>
+            </section>
+
+            <!-- Slide 28 -->
+            <section>
+                <h2>27. The ML Tech Stack</h2>
+                <p>The tools that run the modern AI revolution:</p>
+                <div class="tag-container">
+                    <span class="tag">Python</span>
+                    <span class="tag">R</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">Scikit-Learn</span>
+                    <span class="tag">TensorFlow</span>
+                    <span class="tag">PyTorch</span>
+                    <span class="tag">Pandas</span>
+                    <span class="tag">Jupyter</span>
+                </div>
+            </section>
+
+            <!-- Slide 29 -->
+            <section>
+                <h2>28. Ethics, Bias, and Fairness</h2>
+                <p>AI is not inherently neutral. Algorithms absorb the biases present in human-created training data.</p>
+                <div class="box">
+                    <p>Challenges we must solve:</p>
+                    <ul>
+                        <li>Racial/Gender bias in facial recognition.</li>
+                        <li>Algorithmic fairness in hiring and lending.</li>
+                        <li>Data privacy and the "black box" problem (explainability).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Slide 30 -->
+            <section class="center-slide">
+                <h2>29. The Future of ML</h2>
+                <p>We are transitioning from narrow AI to highly capable, generalized systems (Large Language Models, Multimodal AI).</p>
+                <p style="font-size: 1.5em; margin-top: 30px; font-weight: bold; color: var(--primary);">
+                    "AI will not replace you. A person using AI will."
+                </p>
+            </section>
+
+            <!-- Slide 31 (Closing) -->
+            <section class="center-slide">
+                <h1>30. Thank You!</h1>
+                <h3>Questions & Discussion</h3>
+                <div class="tag-container" style="justify-content: center; margin-top: 40px;">
+                    <span class="tag" style="background: transparent; border: none; color: #666;">Press ESC to view all slides</span>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Reveal.js Core JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/reveal.js"></script>
+    
+    <!-- Initialize the presentation -->
+    <script>
+        Reveal.initialize({
+            controls: true,        // Show arrows in bottom right
+            progress: true,        // Show progress bar at bottom
+            center: true,          // Center slide content vertically
+            hash: true,            // Add slide number to URL
+            transition: 'slide',   // Transition effect: none/fade/slide/convex/concave/zoom
+            mouseWheel: false      // Prevent accidental scrolling
+        });
+    </script>
+</body>
+</html>
